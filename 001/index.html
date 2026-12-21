@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>清中AI電子報 試刊號｜2026年5月</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.85;
+      color: #1e2030;
+      background: #f4f7fb;
+    }
+    a { color: #1a5fb4; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Layout wrapper ── */
+    .wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      box-shadow: 0 2px 20px rgba(0,0,0,.08);
+    }
+
+    /* ── Masthead ── */
+    .masthead {
+      background: linear-gradient(135deg, #1a5fb4 0%, #0d3b8c 100%);
+      color: #fff;
+      padding: 48px 40px 40px;
+      text-align: center;
+    }
+    .masthead .tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: .15em;
+      background: rgba(255,255,255,.18);
+      border-radius: 20px;
+      padding: 4px 14px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+    .masthead h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      margin-bottom: 8px;
+    }
+    .masthead .meta {
+      font-size: .95rem;
+      opacity: .85;
+      margin-bottom: 20px;
+    }
+    .masthead .theme-badge {
+      display: inline-block;
+      background: #f9c443;
+      color: #1e2030;
+      font-size: .88rem;
+      font-weight: 700;
+      padding: 6px 20px;
+      border-radius: 30px;
+    }
+
+    /* ── TOC ── */
+    .toc {
+      background: #eef3fb;
+      border-left: 4px solid #1a5fb4;
+      margin: 0;
+      padding: 28px 40px;
+    }
+    .toc h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a5fb4;
+      letter-spacing: .06em;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .toc ol {
+      padding-left: 20px;
+    }
+    .toc li {
+      margin-bottom: 7px;
+      font-size: .95rem;
+    }
+    .toc li a {
+      color: #1e2030;
+      font-weight: 500;
+    }
+    .toc li a:hover { color: #1a5fb4; }
+
+    /* ── Sections ── */
+    .section {
+      padding: 48px 40px;
+      border-bottom: 1px solid #e8edf5;
+    }
+    .section:last-of-type { border-bottom: none; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      background: #1a5fb4;
+      color: #fff;
+      border-radius: 4px;
+      padding: 3px 10px;
+      margin-bottom: 14px;
+    }
+    .section h2.section-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #0d3b8c;
+      margin-bottom: 20px;
+      line-height: 1.35;
+    }
+
+    /* ── Editor's note ── */
+    .editor-note {
+      background: #f0f5ff;
+      border-radius: 12px;
+      padding: 28px 32px;
+    }
+    .editor-note p { margin-bottom: 12px; }
+    .editor-note p:last-child { margin-bottom: 0; }
+
+    /* ── Principal ── */
+    .principal-body { font-size: 1rem; }
+    .principal-body p { margin-bottom: 16px; }
+    .principal-body .greeting { font-weight: 600; color: #1a5fb4; }
+    .principal-sig {
+      margin-top: 28px;
+      text-align: right;
+      font-weight: 700;
+      color: #0d3b8c;
+    }
+
+    /* ── News cards ── */
+    .news-meta {
+      font-size: .82rem;
+      color: #7a8499;
+      margin-bottom: 28px;
+    }
+    .news-item {
+      margin-bottom: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px dashed #d6dff0;
+    }
+    .news-item:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .news-item h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #0d3b8c;
+      margin-bottom: 10px;
+    }
+    .news-item p { margin-bottom: 10px; font-size: .96rem; }
+    .relation-box {
+      background: #eef3fb;
+      border-left: 3px solid #1a5fb4;
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      font-size: .92rem;
+    }
+    .relation-box strong { color: #1a5fb4; }
+    .total-obs {
+      background: #0d3b8c;
+      color: #fff;
+      border-radius: 10px;
+      padding: 22px 26px;
+      margin-top: 32px;
+      font-size: .95rem;
+      line-height: 1.9;
+    }
+    .total-obs strong { color: #f9c443; }
+    .sources-note {
+      margin-top: 18px;
+      font-size: .78rem;
+      color: #9aabbf;
+    }
+
+    /* ── Campus news ── */
+    .report-card {
+      margin-bottom: 36px;
+    }
+    .report-card:last-of-type { margin-bottom: 0; }
+    .report-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #0d3b8c;
+      border-left: 4px solid #f9c443;
+      padding-left: 12px;
+      margin-bottom: 14px;
+    }
+    .report-card p { margin-bottom: 12px; font-size: .96rem; }
+    .report-card .cta {
+      font-size: .88rem;
+      color: #1a5fb4;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    .divider { border: none; border-top: 1px dashed #d6dff0; margin: 32px 0; }
+
+    /* ── Tutorial ── */
+    .tool-header {
+      background: linear-gradient(135deg, #f0f5ff, #e3eeff);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 28px;
+    }
+    .tool-header h3 { font-size: 1.2rem; font-weight: 800; color: #0d3b8c; margin-bottom: 6px; }
+    .tool-header p { font-size: .93rem; color: #4a5a7a; }
+    .tut-section h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0d3b8c;
+      margin: 24px 0 10px;
+    }
+    .tut-section p, .tut-section li { font-size: .95rem; margin-bottom: 8px; }
+    .tut-section ul, .tut-section ol { padding-left: 20px; margin-bottom: 12px; }
+    .step-block {
+      background: #f8f9fc;
+      border: 1px solid #d6dff0;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin: 14px 0;
+    }
+    .step-block h4 {
+      font-size: .95rem;
+      font-weight: 700;
+      color: #1a5fb4;
+      margin-bottom: 10px;
+    }
+    .step-block ol { padding-left: 18px; }
+    .step-block li { margin-bottom: 6px; font-size: .93rem; }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px; height: 28px;
+      background: #1a5fb4;
+      color: #fff;
+      border-radius: 50%;
+      font-size: .78rem;
+      font-weight: 700;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+    .prompt-box {
+      background: #1e2030;
+      color: #c9d6f5;
+      border-radius: 10px;
+      padding: 20px 24px;
+      font-family: "Courier New", monospace;
+      font-size: .84rem;
+      line-height: 1.7;
+      margin: 12px 0;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .img-placeholder {
+      display: inline-block;
+      background: #d4e2f8;
+      color: #1a5fb4;
+      font-size: .75rem;
+      font-weight: 700;
+      border-radius: 4px;
+      padding: 2px 7px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .notice-box {
+      background: #fff8e6;
+      border: 1px solid #f9c443;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: .88rem;
+      margin: 14px 0;
+    }
+    .notice-box strong { color: #b87a00; }
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .9rem;
+      margin: 14px 0;
+    }
+    .info-table th {
+      background: #eef3fb;
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 700;
+      color: #0d3b8c;
+      white-space: nowrap;
+    }
+    .info-table td { padding: 10px 14px; border-top: 1px solid #e8edf5; }
+    .info-table tr:nth-child(even) td { background: #f8f9fc; }
+    .resources-list { padding-left: 0; list-style: none; margin-top: 12px; }
+    .resources-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid #e8edf5;
+      font-size: .92rem;
+    }
+    .resources-list li:last-child { border-bottom: none; }
+    .resources-list li::before { content: "→ "; color: #1a5fb4; font-weight: 700; }
+
+    /* ── Next issue / footer ── */
+    .next-issue {
+      background: linear-gradient(135deg, #f9c443 0%, #f5a623 100%);
+      border-radius: 12px;
+      padding: 28px 32px;
+    }
+    .next-issue h3 { font-size: 1.1rem; font-weight: 800; color: #1e2030; margin-bottom: 10px; }
+    .next-issue p { font-size: .95rem; color: #3a2800; }
+    .next-issue .next-theme {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0d3b8c;
+      background: rgba(255,255,255,.5);
+      border-radius: 8px;
+      padding: 10px 18px;
+      margin-top: 14px;
+      display: inline-block;
+    }
+    .footer {
+      background: #0d3b8c;
+      color: rgba(255,255,255,.7);
+      text-align: center;
+      padding: 28px 40px;
+      font-size: .82rem;
+      line-height: 2;
+    }
+    .footer strong { color: #fff; }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .masthead { padding: 36px 24px 30px; }
+      .masthead h1 { font-size: 1.8rem; }
+      .toc, .section { padding: 32px 22px; }
+      .editor-note { padding: 22px 20px; }
+      .tool-header { padding: 18px 20px; }
+      .step-block { padding: 16px 18px; }
+      .prompt-box { padding: 14px 16px; font-size: .78rem; }
+      .info-table th, .info-table td { padding: 8px 10px; }
+      .footer { padding: 22px 20px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- ① 刊頭 -->
+  <header class="masthead">
+    <div class="tag">創刊號 · 2026 年 5 月</div>
+    <h1>清中 AI 電子報</h1>
+    <div class="meta">臺中市立清水高中 教務處 發行 &nbsp;｜&nbsp; 試刊號</div>
+    <span class="theme-badge">本期主題：AI 來了，我們準備好了嗎？</span>
+  </header>
+
+  <!-- ② 目錄 -->
+  <nav class="toc" id="top">
+    <h2>本期目錄</h2>
+    <ol>
+      <li><a href="#editor">編輯室報告</a></li>
+      <li><a href="#principal">校長的話</a></li>
+      <li><a href="#news">近期 AI 發展</a></li>
+      <li><a href="#campus">校園 AI 動態</a></li>
+      <li><a href="#tutorial">AI 工具教學：Claude</a></li>
+      <li><a href="#next">下期預告</a></li>
+    </ol>
+  </nav>
+
+  <!-- ③ 編輯室報告 -->
+  <section class="section" id="editor">
+    <div class="section-label">編輯室報告</div>
+    <h2 class="section-title">歡迎來到創刊號！</h2>
+    <div class="editor-note">
+      <p>各位老師、同學、家長，大家好！</p>
+      <p>《清中 AI 電子報》從今天正式創刊。這份電子報的誕生，源自一個簡單的信念：AI 正在快速進入每個人的生活，學校應該走在前面，幫助所有人認識它、理解它、善用它。</p>
+      <p>我們知道，面對新科技，很多人的第一個感受是「不確定」——不確定它安不安全、不確定自己學不學得會、不確定該怎麼開始。這份電子報就是為了回應這些不確定而生的。</p>
+      <p>每一期，我們會帶來最新的 AI 動態、校內師生的真實使用故事、以及手把手的工具教學。我們希望這裡不是一份「給科技人看的」報告，而是每一位清中的老師、同學和家長，都能輕鬆讀懂、讀了有收穫的校園刊物。</p>
+      <p>創刊號的主題，我們選了一個所有人都在問的問題：<strong>「AI 來了，我們準備好了嗎？」</strong>答案不是是或否，而是——讓我們一起來準備。</p>
+      <p style="text-align:right; font-weight:700; color:#0d3b8c; margin-top:16px;">清中 AI 電子報 編輯團隊</p>
+    </div>
+  </section>
+
+  <!-- ④ 校長的話 -->
+  <section class="section" id="principal">
+    <div class="section-label">校長的話</div>
+    <h2 class="section-title">不是 AI 取代老師，而是懂 AI 的老師更厲害</h2>
+    <div class="principal-body">
+      <p class="greeting">各位老師、同學、家長，大家好：</p>
+      <p>記得這學期開學前，有位老師私下問我：「校長，AI 這麼厲害，以後還需要老師嗎？」我笑著回答她：「不是 AI 取代老師，而是懂得用 AI 的老師，會讓自己變得更厲害。」</p>
+      <p>這個問題，相信不只這位老師有，很多人心裡都藏著同樣的疑惑與不安。正因如此，我們這學期特別安排了兩場 AI 融入教學的研習，邀請第一線實際操作的老師分享經驗。看到老師們從一開始半信半疑，到後來搶著發問、互相交流點子，那種學習的熱情真的讓我很感動。</p>
+      <p>其中有一幕讓我印象特別深刻——一位數學老師在研習結束後，隔天就試著用 AI 幫她批改學生的解題過程，並針對每個孩子的錯誤給出個別建議。她說：「以前要花兩個晚上才能批完的東西，現在多出了時間，可以好好想想怎麼幫那幾個一直卡關的孩子。」這不正是科技最美好的樣子嗎？不是讓人變懶，而是讓人把心思放回更重要的地方。</p>
+      <p>AI 不是洪水猛獸，它更像是一位隨時待命的助理——幫你備課、整理資料、設計題目、提供靈感。當然，它也有它的侷限，判斷力、對孩子的了解與關懷，這些永遠是老師無可取代的地方。所以，請大家不要怕它，試著跟它做朋友吧！</p>
+      <p>為了讓更多老師能夠持續交流、互相學習，我們預計在下學期正式成立「AI 教學社群」，定期舉辦分享會，讓有經驗的老師帶著新手一起走。這不是由上而下的推行，而是我們一起摸索、一起成長的旅程。</p>
+      <p>給同學們：你們是和 AI 一起長大的第一代，這是你們的優勢，也是你們的機會。學會善用工具，但更要學會思考——因為能提出好問題的人，永遠比只會找答案的人更有價值。</p>
+      <p>謝謝每一位願意嘗試、願意改變的老師，也謝謝在背後默默支持孩子的家長。我們一起，在這個快速變動的時代裡，為孩子點一盞燈。</p>
+      <div class="principal-sig">校長 ○○○</div>
+    </div>
+  </section>
+
+  <!-- ⑤ 近期 AI 發展 -->
+  <section class="section" id="news">
+    <div class="section-label">近期 AI 發展</div>
+    <h2 class="section-title">這個月，AI 世界發生了什麼大事？</h2>
+    <p class="news-meta">整理時間：2026 年 5 月 ｜ 資料來源：Stanford HAI、數位發展部、行政院、TechNews 科技新報</p>
+
+    <div class="news-item">
+      <h3>📋 台灣《人工智慧基本法》正式通過</h3>
+      <p>立法院於 2025 年 12 月三讀通過《人工智慧基本法》，這是台灣第一部專門規範 AI 的法律。法律規定，政府在推動 AI 時必須遵守七大原則：尊重人的自主性、保護隱私、確保安全、維持透明可解釋、公平不歧視，以及建立問責機制。簡單說，就是要讓 AI「有規矩、守規矩」。主管機關為國科會，台灣正式踏入 AI 治理的新時代。</p>
+      <div class="relation-box"><strong>跟我們的關係：</strong>這部法律跟每一位使用 AI 工具的師生都有關係。未來學校或企業開發的 AI 系統，都必須符合這些原則。了解這些規定，可以讓我們在使用 AI 時，知道自己有哪些受保護的權利，也更懂得辨別哪些 AI 應用值得信任。</div>
+    </div>
+
+    <div class="news-item">
+      <h3>📊 史丹佛 AI 指數 2026：AI 已超越人類的部分能力</h3>
+      <p>美國史丹佛大學每年發布的「AI 指數報告」於 2026 年 4 月出爐，揭示幾個令人驚訝的數字。AI 在博士等級的科學題目和競賽數學上，已達到甚至超越人類的表現；程式碼撰寫能力的測試分數，更在一年內從 60% 飆升到接近 100%。此外，生成式 AI 工具在全球的普及速度，比個人電腦和網際網路還要快，短短三年就有超過 53% 的人口使用過。</p>
+      <div class="relation-box"><strong>跟我們的關係：</strong>這份報告說明了一件事：AI 不是遙遠的未來，而是正在改變的現實。對學生來說，現在學習如何善用 AI 輔助學習，比擔心「AI 會不會取代我」更重要。老師也可以參考這份報告，了解 AI 能力的邊界，思考如何引導學生負責任地使用 AI。</div>
+    </div>
+
+    <div class="news-item">
+      <h3>🚀 AI 模型大爆發，Claude、GPT-5 接連登場</h3>
+      <p>2026 年 4 月是 AI 模型的「大豐收月」。Anthropic 的 Claude Opus 4、OpenAI 的 GPT-5 Turbo、Google 的 Gemini 2.5 Pro、Meta 的 Llama 4，幾乎在同一個月內相繼推出。其中，GPT-5 Turbo 可以一次讀入超過 100 萬個字的內容（相當於十幾本小說），並且能自動完成多步驟的工作任務。AI 工具的更新速度快到令人眼花撩亂，但競爭也讓功能越來越強大。</p>
+      <div class="relation-box"><strong>跟我們的關係：</strong>對高中生而言，這意味著課堂上能用的 AI 輔助工具越來越多元。但同時，不同工具的差異也越來越大，學會「選對工具」比「多用工具」更關鍵。老師們也值得思考：當 AI 能讀懂一整本教科書並回答問題，如何設計真正考驗思考能力的作業？</div>
+    </div>
+
+    <div class="news-item">
+      <h3>⚠️ 研究警訊：過度依賴 AI，學習成效可能反而下降</h3>
+      <p>美國賓州大學的研究發現，依賴 ChatGPT 寫作業的學生，在測驗中的表現比不用 AI 的學生更差。更令人擔憂的是，即使換成有教學引導功能的 AI，只要把工具拿走，學生的表現仍大幅下滑。這說明「讓 AI 替你做」和「透過 AI 幫自己學」是完全不同的兩件事，前者可能讓能力原地踏步，甚至退步。</p>
+      <div class="relation-box"><strong>跟我們的關係：</strong>這則新聞點名了高中師生最需要注意的 AI 使用陷阱。如果只是把 AI 當成「代寫機」，短期內作業交出去了，但長期能力沒有成長。建議同學把 AI 當成「思考的夥伴」——先自己動腦、動筆，再用 AI 對話、補充、修正，才能真正學到東西。</div>
+    </div>
+
+    <div class="news-item">
+      <h3>🏭 鴻海打造亞洲最大 AI 資料中心，台灣升級為 AI 運算基地</h3>
+      <p>鴻海集團與晶片巨頭輝達（NVIDIA）合作，於 2026 年在台灣建置 27 兆瓦的超級運算資料中心，這是亞洲第一座採用此規格的 AI 資料中心。台灣正從「幫全球製造晶片」，進一步升級為「在本土運算 AI」的重要基地，朝向「主權 AI」——由台灣自己掌控的 AI 運算能力——的目標邁進。</p>
+      <div class="relation-box"><strong>跟我們的關係：</strong>這則消息代表台灣在 AI 產業鏈中的角色正在升級，未來對 AI 相關人才的需求只會越來越大。不管是資料科學、程式設計、電機工程，還是 AI 倫理與政策分析，這些都是台灣社會未來需要的能力。現在打好基礎，未來就有機會站在這波浪潮的核心位置。</div>
+    </div>
+
+    <div class="total-obs">
+      <strong>本月總觀察</strong><br>
+      2026 年的 AI 發展正同時在「能力」、「法規」、「基礎建設」三個層面快速推進。台灣不只是 AI 晶片的生產基地，現在也有了自己的法律框架，並開始在本土建立自主運算能力。對學生來說，最重要的提醒是：AI 工具越來越強大，但「如何聰明使用」而不是「讓 AI 替你思考」，才是這個時代最值得練習的核心能力。
+    </div>
+  </section>
+
+  <!-- ⑥ 校園 AI 動態 -->
+  <section class="section" id="campus">
+    <div class="section-label">校園 AI 動態</div>
+    <h2 class="section-title">清中現場：AI 正在悄悄改變我們的校園</h2>
+
+    <div class="report-card">
+      <h3>幾天變幾小時！教務處 AI 整理課程計畫大突破</h3>
+      <p>學期初，教務處辦公室裡的桌面幾乎被一疊疊厚重的課程計畫表單淹沒。每到這個時節，行政同仁都要埋首文件堆中，手動逐科彙整、比對格式，往往一份完整的課程計畫報告，得花上好幾天才能定稿。然而，這個學期，辦公室裡的氣氛悄悄改變了。</p>
+      <p>教務處這學期導入了 AI 工具 Claude，嘗試將它應用在全校各科課程計畫的彙整工作上。過去令人頭痛的格式統一問題，如今只需要把資料交給 AI，幾分鐘內便能獲得一份結構清晰的初稿。行政同仁說：「AI 幫我把格式整理好，我只需要確認內容對不對就好。」那句話說得輕描淡寫，背後卻是好幾天工作時間的大幅壓縮。</p>
+      <p>從「幾天」到「幾小時」，這不只是效率的提升，更是一次工作方式的轉型。行政人員從繁瑣的格式整理中解放出來，得以把更多心力放在課程內容的審核與優化，讓每份課程計畫的品質更有保障。</p>
+      <p>AI 進入校園行政的腳步，已悄然展開。</p>
+      <p class="cta">想了解更多，歡迎找 ○○ 老師聊聊！</p>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="report-card">
+      <h3>三十位老師齊聚，AI 研習打破心理關卡</h3>
+      <p>「原來 AI 沒那麼難。」</p>
+      <p>這句話，是上個月全校教師 AI 研習結束後，許多老師心中共同的感受。研習室裡，三十位來自各科的老師圍坐在電腦螢幕前，有人第一次打開 ChatGPT，有人試著對著 Claude 下指令，鍵盤聲此起彼落，空氣中瀰漫著好奇與些許緊張。</p>
+      <p>這場研習是本學期辦的第二場 AI 教師增能活動，課程內容聚焦在 ChatGPT 與 Claude 的基本操作，從如何下提示詞（就是給 AI 的指令），到實際應用在教學設計，講師帶著老師們一步步實際操作，打破了不少人對 AI「很複雜、很專業」的既有印象。現場互動熱絡，不時傳出「哇，真的可以！」的驚呼聲。</p>
+      <p>研習結束後，老師們的回饋普遍正向。有老師坦言，過去對 AI 工具敬而遠之，擔心自己「學不來」，這次親身體驗後，反而躍躍欲試，思考起如何把 AI 融入課堂設計。從陌生到熟悉，從排斥到擁抱，這場研習或許只是一個起點，卻是清中教師數位轉型路上重要的一步。</p>
+      <p class="cta">想了解更多，歡迎找 ○○ 老師聊聊！</p>
+    </div>
+  </section>
+
+  <!-- ⑦ AI 工具教學 -->
+  <section class="section" id="tutorial">
+    <div class="section-label">AI 工具教學</div>
+    <h2 class="section-title">本期工具：Claude</h2>
+
+    <div class="tool-header">
+      <h3>Claude：最懂中文的 AI 助理，讓備課和改作文變輕鬆</h3>
+      <p>claude.ai ｜ 免費可用 ｜ 完整繁體中文支援 ｜ 台灣可直接使用</p>
+    </div>
+
+    <div class="tut-section">
+      <h3>🔍 這個工具是什麼？</h3>
+      <p>Claude 是 Anthropic 公司開發的 AI 對話助理，功能和大家可能聽過的 ChatGPT 很像——你打字問問題，它就回答你。但很多老師試用後發現，Claude 的中文表達特別流暢、邏輯清晰，給的答案比較像「有在好好思考」，而不是拼貼資料。如果你用過 ChatGPT 但覺得中文回答有點不順，Claude 很值得試試看。</p>
+
+      <h3>👥 適合誰用？在哪些場景用？</h3>
+      <ul>
+        <li><strong>國文老師</strong>：請它幫你批改學生作文、指出文章結構問題，或設計閱讀測驗題目</li>
+        <li><strong>英文老師</strong>：請它針對學生英文寫作給出語法修正建議，並解釋錯誤原因</li>
+        <li><strong>社會／歷史老師</strong>：請它幫你整理某個時代的背景脈絡，或設計引導討論的問題串</li>
+        <li><strong>自然科老師</strong>：請它用高中生看得懂的語言，重新解釋一個複雜的科學概念</li>
+        <li><strong>所有老師都適用</strong>：設計學習單、出選擇題、寫課程計畫草稿、準備親師溝通的文字</li>
+      </ul>
+
+      <h3>📱 三步驟快速上手</h3>
+
+      <div class="step-block">
+        <h4><span class="step-num">1</span>註冊帳號</h4>
+        <ol>
+          <li>打開瀏覽器，網址列輸入 <strong>claude.ai</strong>，按 Enter
+            <br><img src="img/圖1.png" alt="圖1：claude.ai 首頁" style="max-width:100%; border-radius:8px; margin:8px 0; border:1px solid #d6dff0; display:block;"></li>
+          <li>看到首頁後，點右上角的 <strong>「Sign up」</strong>（或畫面中間的「Start for free」）
+            <br><img src="img/圖2.png" alt="圖2：Sign up 按鈕位置" style="max-width:100%; border-radius:8px; margin:8px 0; border:1px solid #d6dff0; display:block;"></li>
+          <li>選擇「Continue with Google」用 Google 帳號直接登入——最省事，不用另外設密碼
+            <br><img src="img/圖3.png" alt="圖3：Continue with Google 畫面" style="max-width:100%; border-radius:8px; margin:8px 0; border:1px solid #d6dff0; display:block;"></li>
+          <li>同意服務條款後，帳號就建立好了，免費、不需要填信用卡</li>
+        </ol>
+      </div>
+
+      <div class="step-block">
+        <h4><span class="step-num">2</span>開始第一次對話</h4>
+        <ol>
+          <li>登入後你會看到一個大大的白色輸入框，下方寫著「How can Claude help you?」 <span class="img-placeholder">圖4</span></li>
+          <li>直接在框框裡用中文打你想問的問題，例如：「你好，請問你可以幫我做什麼？」</li>
+          <li>按鍵盤的 <strong>Enter</strong>，或點輸入框右邊的送出箭頭
+            <br><img src="img/圖5.png" alt="圖5：送出箭頭位置" style="max-width:100%; border-radius:8px; margin:8px 0; border:1px solid #d6dff0; display:block;"></li>
+          <li>Claude 會用中文回答你——就這樣，你的第一次 AI 對話完成了！</li>
+        </ol>
+        <div class="notice-box">💡 <strong>小提醒</strong>：畫面預設可能是英文，但你直接用中文打字，它就會用中文回答，不需要特別切換語言設定。</div>
+      </div>
+
+      <div class="step-block">
+        <h4><span class="step-num">3</span>善用「新對話」功能整理工作</h4>
+        <ol>
+          <li>左側欄位有一個「<strong>New chat</strong>」按鈕（鉛筆圖示），每次開始新任務就點它
+            <br><img src="img/圖6.png" alt="圖6：New chat 按鈕位置" style="max-width:100%; border-radius:8px; margin:8px 0; border:1px solid #d6dff0; display:block;"></li>
+          <li>不同任務開不同對話，避免 Claude 把上下文搞混——例如「改作文」和「設計學習單」各開一個對話</li>
+        </ol>
+      </div>
+
+      <h3>📖 實際應用範例：國文老師用 Claude 批改議論文</h3>
+      <p><strong>情境</strong>：高二期中考後，老師有 35 份議論文要批改，時間有限，想先用 Claude 預先整理每篇的問題。</p>
+
+      <p><strong>步驟一：把學生文章貼進去，加上這段說明：</strong></p>
+      <div class="prompt-box">你是一位有經驗的國文老師，現在要幫我批改一篇高二學生的議論文。
+請從以下三個面向給回饋：
+1. 論點是否清晰、有說服力（5分）
+2. 段落結構是否完整（起承轉合）（5分）
+3. 語言表達是否流暢、有無錯別字（5分）
+
+請給每個面向打分，並各寫2-3句具體說明。文章如下：
+
+[把學生的作文貼在這裡]</div>
+
+      <p><strong>步驟二</strong>：Claude 會按你設定的格式，針對這篇作文給出具體的分項評語。你可以直接用它的分析為基礎，再加上你的專業判斷做最後修改。<span class="img-placeholder">圖7</span></p>
+
+      <p><strong>步驟三</strong>：如果想深入某個部分，可以繼續問：「請針對論點不清的問題，給學生一個具體的修改建議。」Claude 會在同一個對話裡繼續回答。</p>
+
+      <p><strong>成果</strong>：原本需要花 5–8 分鐘仔細閱讀才能寫出評語的文章，有了 Claude 的預分析，老師可以在 2–3 分鐘內完成核對和補充，整體批改效率提升約一倍。</p>
+
+      <h3>📋 可直接複製使用：設計學習單的 Prompt 範例</h3>
+      <p>把下面這段文字直接貼進 Claude 的對話框，換掉「【 】」裡的內容就能用：</p>
+      <div class="prompt-box">請幫我設計一份高中【國文】課的學習單，主題是【杜甫〈登高〉】。
+
+學習單內容請包含：
+1. 課文理解題（3題選擇題，每題附上正確答案）
+2. 引導思考題（2題開放式問答，讓學生寫3-5句回答）
+3. 延伸活動（1個小組討論題目，搭配討論引導問題2-3個）
+
+格式要求：
+- 適合高二程度
+- 題目語氣親切，不要太嚴肅
+- 每個大題前請加上簡短說明，告訴學生這個題型的目的
+
+請直接輸出學習單內容，可以直接印出使用。</div>
+      <p>把「國文」換成你的科目、「杜甫〈登高〉」換成你的授課主題，通常不到 30 秒就能生成一份可微調使用的學習單草稿。</p>
+
+      <h3>⚙️ 使用前要知道的事</h3>
+      <table class="info-table">
+        <tr><th>費用</th><td>免費版夠一般教學使用；進階的 Claude Pro 每月約 $20 美金（約台幣 650 元），提供更多使用量</td></tr>
+        <tr><th>中文支援</th><td>完整支援繁體中文，不需特別設定，直接用中文對話即可</td></tr>
+        <tr><th>隱私注意</th><td>不要把學生的姓名、身份證字號等個資輸入。貼作文時，建議把學生姓名改成「甲生」「乙生」</td></tr>
+        <tr><th>免費版限制</th><td>每天有訊息數量上限，尖峰時段可能需要等待；一次改很多份作文，建議分批處理</td></tr>
+        <tr><th>資訊正確性</th><td>Claude 偶爾會「自信地講錯」，尤其是涉及特定數據或近期事件，重要資訊請自行查證</td></tr>
+        <tr><th>使用地區</th><td>台灣可以正常使用，不需要 VPN</td></tr>
+      </table>
+
+      <h3>🔗 延伸資源</h3>
+      <ul class="resources-list">
+        <li><a href="https://claude.ai" target="_blank">Claude 官方網站（直接開始使用）</a></li>
+        <li><a href="https://claude.com/pricing" target="_blank">Claude 官方費用方案說明</a></li>
+        <li><a href="https://grenade.tw/blog/claude-ai/" target="_blank">Claude AI 中文完整教學 2026</a></li>
+        <li><a href="https://www.onion-net.com.tw/news_detail/what-is-claude" target="_blank">2026 Claude AI 完整攻略：台灣註冊與 ChatGPT 差異比較</a></li>
+        <li><a href="https://www.blocktempo.com/what-is-claude-complete-guide/" target="_blank">Claude 是什麼？費用、功能完整解析</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ⑧ 下期預告 -->
+  <section class="section" id="next">
+    <div class="section-label">下期預告</div>
+    <h2 class="section-title">創刊號即將出刊</h2>
+    <div class="next-issue">
+      <h3>📅 創刊號（2026 年 6 月）</h3>
+      <p>主題敬請期待，我們正在籌備中！</p>
+    </div>
+    <p style="margin-top:20px; font-size:.9rem; color:#7a8499; text-align:center;">
+      有任何建議或想投稿校園故事？歡迎聯絡教務處 AI 電子報編輯小組。
+    </p>
+  </section>
+
+  <!-- ⑨ 版權資訊 -->
+  <footer class="footer">
+    <strong>清中 AI 電子報</strong><br>
+    臺中市立清水高中 教務處 發行<br>
+    試刊號 ｜ 2026 年 5 月出刊<br><br>
+    本刊內容僅供教育用途，歡迎轉寄給有興趣的老師與家長。<br>
+    如需引用或轉載，請註明出處。<br><br>
+    <a href="#top" style="color:rgba(255,255,255,.6); font-size:.8rem;">▲ 回到頂端</a>
+  </footer>
+
+</div>
+</body>
+</html>
