@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>清中AI電子報 第2期｜2026年12月｜AI 不只是聊天——從教室到天空</title>
+<style>
+:root{
+  --navy:#0a1f44; --navy2:#0f2d5c; --blue:#1e5fd8; --blue2:#3b82f6;
+  --cyan:#22d3ee; --sky:#e8f1ff; --ice:#f5f9ff; --ink:#1c2a3f; --muted:#5b6b82;
+  --line:#d6e3f7; --card:#ffffff; --radius:16px;
+  --shadow:0 8px 28px rgba(15,45,92,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  color:var(--ink);background:var(--ice);line-height:1.9;font-size:17px;letter-spacing:.02em}
+a{color:var(--blue)}
+img{max-width:100%}
+
+/* 頂部導覽列 */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(10,31,68,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(34,211,238,.25)}
+.topbar .inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 20px}
+.brand{color:#fff;font-weight:800;text-decoration:none;white-space:nowrap;font-size:16px}
+.brand span{color:var(--cyan)}
+.quick{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.quick::-webkit-scrollbar{display:none}
+.quick a{color:#cfe0ff;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap;transition:.2s}
+.quick a:hover,.quick a.active{background:rgba(34,211,238,.18);color:#fff}
+
+/* ① 刊頭 */
+.masthead{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(1200px 500px at 80% -10%,rgba(34,211,238,.35),transparent 60%),
+             linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,var(--blue) 100%)}
+.masthead::before{content:"";position:absolute;inset:0;opacity:.18;
+  background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);
+  background-size:42px 42px;mask-image:linear-gradient(180deg,#000 20%,transparent 95%)}
+.masthead .inner{position:relative;max-width:1100px;margin:0 auto;padding:78px 24px 88px}
+.badge{display:inline-flex;gap:10px;align-items:center;font-size:14px;letter-spacing:.15em;
+  border:1px solid rgba(34,211,238,.6);color:var(--cyan);padding:6px 14px;border-radius:999px;background:rgba(34,211,238,.08)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.masthead h1{font-size:clamp(40px,7vw,76px);font-weight:900;line-height:1.15;margin:22px 0 8px;letter-spacing:.04em}
+.masthead h1 span{background:linear-gradient(90deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.issue{font-size:clamp(17px,2.4vw,22px);color:#cfe0ff;font-weight:500}
+.theme{margin-top:28px;font-size:clamp(20px,3vw,28px);font-weight:700}
+.theme small{display:block;font-size:15px;font-weight:400;color:#a9c4f5;margin-bottom:4px;letter-spacing:.2em}
+.drone{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:min(30vw,300px);opacity:.9;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(calc(-50% - 14px))}}
+
+/* 版面 */
+main{max-width:1100px;margin:0 auto;padding:0 20px 40px}
+section.block{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:44px clamp(20px,5vw,56px);margin-top:32px;border:1px solid var(--line)}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.sec-no{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 6px 16px rgba(30,95,216,.35)}
+.sec-head h2{font-size:clamp(24px,3.4vw,30px);color:var(--navy);line-height:1.3}
+.sec-head h2 small{display:block;font-size:14px;color:var(--blue);letter-spacing:.18em;font-weight:600}
+h3{font-size:21px;color:var(--navy2);margin:30px 0 10px;line-height:1.5}
+p{margin:0 0 1em;text-align:justify}
+.lead{font-size:18px;color:var(--muted);border-left:4px solid var(--cyan);padding-left:16px;margin-bottom:24px}
+.sign{text-align:right;font-weight:700;color:var(--navy);margin-top:18px}
+
+/* ② 目錄 */
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:-50px;position:relative;z-index:2}
+.toc a{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:.25s}
+.toc a:hover{transform:translateY(-3px);border-color:var(--blue2);box-shadow:0 12px 30px rgba(30,95,216,.18)}
+.toc b{font-size:13px;color:var(--blue);font-family:ui-monospace,Consolas,monospace}
+.toc span{font-weight:700}
+.toc-title{position:relative;z-index:2;color:var(--navy);font-weight:800;margin:26px 0 12px;font-size:20px}
+
+/* 編輯室手記 */
+.note{background:linear-gradient(135deg,#f0f7ff,#e6fbff)}
+.note p{font-size:18px}
+
+/* 新聞卡 */
+.news{border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin:22px 0;background:var(--ice);position:relative}
+.news::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:4px;background:linear-gradient(var(--blue),var(--cyan))}
+.news h3{margin-top:0}
+.date{display:inline-block;font-size:13px;color:var(--blue);background:var(--sky);padding:2px 10px;border-radius:999px;margin-bottom:8px;font-weight:600}
+.pubdate{display:inline-block;font-size:14px;color:var(--blue);background:var(--sky);padding:3px 12px;border-radius:999px;margin:-8px 0 18px;font-weight:600}
+.next .pubdate{background:rgba(34,211,238,.15);color:var(--cyan)}
+.story .pubdate,.work .pubdate{margin:0 0 12px}
+.video{margin:6px 0 20px;border-radius:14px;overflow:hidden;background:#000;box-shadow:var(--shadow);border:1px solid var(--line)}
+.video video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.video figcaption{background:var(--navy);color:#cfe0ff;font-size:14px;padding:8px 14px}
+.honor{margin-top:10px;padding-top:28px;border-top:1px solid var(--line)}
+.honor-title{display:flex;align-items:center;gap:10px;font-size:22px;color:var(--navy);font-weight:800;margin-bottom:16px}
+.honor-title span{font-size:13px;color:#fff;background:linear-gradient(135deg,#d97706,#f59e0b);padding:3px 12px;border-radius:999px;letter-spacing:.1em}
+.honor-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.honor-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--ice);display:flex;flex-direction:column}
+.honor-card a.pic{display:block;background:#2a0b0b;aspect-ratio:4/5;overflow:hidden}
+.honor-card a.pic img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .4s}
+.honor-card a.pic:hover img{transform:scale(1.03)}
+.honor-card .txt{padding:18px 22px}
+.honor-card h3{margin:4px 0 10px;font-size:19px}
+.honor-card .pubdate{margin:0 0 6px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center;font-size:14px;color:var(--muted)}
+.stats b{display:block;font-size:22px;color:var(--blue);line-height:1.3}
+.hint{font-size:13px;color:var(--muted)}
+@media (max-width:820px){.honor-grid{grid-template-columns:1fr}.honor-card a.pic{aspect-ratio:auto}.honor-card a.pic img{height:auto}}
+.photos{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin:4px 0 18px}
+.photos figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--ice)}
+.photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.photos figcaption{font-size:13px;color:var(--muted);padding:6px 10px}
+@media (max-width:520px){.photos{grid-template-columns:1fr}}
+.work-shot{margin:0;background:#000}
+.work-shot img{display:block;width:100%;height:auto}
+.work-shot figcaption{background:var(--navy);color:#cfe0ff;font-size:13px;padding:6px 14px}
+.us{background:#fff;border:1px dashed var(--blue2);border-radius:12px;padding:14px 18px;margin-top:10px}
+.us strong{color:var(--blue)}
+.us p:last-child{margin-bottom:0}
+.summary{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#e6efff;border-radius:14px;padding:28px;margin-top:28px}
+.summary h3{color:#fff;margin-top:0}
+.summary ul{list-style:none;margin:10px 0 16px}
+.summary li{padding:6px 0 6px 26px;position:relative}
+.summary li::before{content:"▸";position:absolute;left:4px;color:var(--cyan)}
+.summary b{color:var(--cyan)}
+.action{background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.4);border-radius:10px;padding:12px 16px;margin-top:12px}
+
+/* 校園報導 */
+.story{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:26px 0;border-top:1px solid var(--line)}
+.story:first-of-type{border-top:0;padding-top:4px}
+.story .tag{font-weight:800;color:#fff;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:12px;
+  text-align:center;padding:14px 8px;height:fit-content;line-height:1.4}
+.story .tag em{display:block;font-style:normal;font-size:30px}
+.story h3{margin-top:0}
+.quote{border-left:4px solid var(--blue2);background:var(--sky);padding:10px 16px;border-radius:0 10px 10px 0;margin:0 0 1em}
+
+/* 工具教學 */
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.meta span{background:var(--sky);color:var(--navy2);font-size:14px;padding:4px 12px;border-radius:999px;font-weight:600}
+.steps{counter-reset:s;display:grid;gap:14px;margin:16px 0 8px}
+.step{border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px 72px;position:relative;background:var(--ice)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:18px;width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(135deg,var(--blue),var(--cyan))}
+.step h4{color:var(--navy);font-size:18px;margin-bottom:4px}
+.step p{margin:0}
+.prompt{background:var(--navy);color:#dff6ff;border-radius:12px;padding:16px 20px;font-size:16px;margin:12px 0 18px;
+  font-family:inherit;border-left:4px solid var(--cyan)}
+.table-wrap{overflow-x:auto;margin:8px 0 18px}
+table{width:100%;border-collapse:collapse;min-width:480px;font-size:16px}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--navy2);color:#fff;font-weight:600}
+th:first-child{border-radius:10px 0 0 0} th:last-child{border-radius:0 10px 0 0}
+tr:nth-child(even) td{background:var(--ice)}
+ol.tips{padding-left:1.4em}
+ol.tips li{margin-bottom:8px}
+.oneline{background:linear-gradient(135deg,#eef5ff,#e4fbff);border-radius:12px;padding:16px 20px;margin-top:18px}
+.source{font-size:14px;color:var(--muted);margin-top:16px}
+
+/* 作品展 */
+.works{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.work{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.work .cover{padding:22px 24px;color:#fff;background:linear-gradient(135deg,var(--navy2),var(--blue))}
+.work:nth-child(2) .cover{background:linear-gradient(135deg,#0b3a66,#0e7490)}
+.work .cover small{color:var(--cyan);letter-spacing:.15em;font-weight:600}
+.work .cover h3{color:#fff;margin:6px 0 2px}
+.work .cover p{color:#cfe0ff;margin:0;font-size:15px}
+.work .body{padding:20px 24px;flex:1}
+.work dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;margin-bottom:14px;background:var(--ice);padding:12px 14px;border-radius:10px}
+.work dt{color:var(--blue);font-weight:700}
+.curator{border-top:1px dashed var(--line);padding-top:12px;font-size:16px}
+.curator b{color:var(--blue)}
+.call{margin-top:22px;text-align:center;background:var(--sky);border-radius:12px;padding:16px}
+
+/* 下期預告 */
+.next{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border:0}
+.next .sec-head h2{color:#fff}
+.next .sec-head h2 small{color:var(--cyan)}
+.next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:8px}
+.next-grid div{background:rgba(255,255,255,.08);border:1px solid rgba(34,211,238,.35);border-radius:14px;padding:18px}
+.next-grid b{display:block;color:var(--cyan);margin-bottom:4px}
+.next-grid p{margin:0;color:#dbe7ff;font-size:16px}
+
+/* 版權 */
+footer{background:var(--navy);color:#a9c4f5;text-align:center;padding:36px 20px;margin-top:40px;font-size:15px;line-height:2}
+footer strong{color:#fff;font-size:17px}
+.totop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;font-size:20px;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:.3s}
+.totop.show{opacity:1;pointer-events:auto}
+
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (max-width:820px){
+  .drone{display:none}
+  .works{grid-template-columns:1fr}
+  .story{grid-template-columns:1fr;gap:12px}
+  .story .tag{display:inline-block;padding:6px 14px;width:fit-content}
+  .story .tag em{display:inline;font-size:16px;margin-right:6px}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .toc{grid-template-columns:1fr 1fr;gap:10px}
+  .toc a{padding:12px;flex-direction:column;align-items:flex-start;gap:2px;font-size:15px}
+  .brand{display:none}
+  section.block{padding:30px 18px}
+  .step{padding:16px 16px 14px 62px}
+  .step::before{left:14px;width:34px;height:34px}
+  .news{padding:20px 18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media print{.topbar,.totop{display:none}.reveal{opacity:1;transform:none}section.block{box-shadow:none;break-inside:avoid-page}}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="快速導覽">
+  <div class="inner">
+    <a class="brand" href="#top">清中<span>AI</span>電子報</a>
+    <div class="quick">
+      <a href="#note">編輯室手記</a>
+      <a href="#principal">校長的話</a>
+      <a href="#news">近期AI發展</a>
+      <a href="#campus">校園AI動態</a>
+      <a href="#tool">工具教學</a>
+      <a href="#works">師生作品展</a>
+      <a href="#next">下期預告</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ① 刊頭 -->
+<header class="masthead" id="top">
+  <div class="inner">
+    <div class="badge"><i></i>QINGSHUI SENIOR HIGH · AI NEWSLETTER</div>
+    <h1><span>清中AI電子報</span></h1>
+    <div class="issue">第 2 期｜2026 年 12 月</div>
+    <div class="theme"><small>本期主題</small>AI 不只是聊天——從教室到天空</div>
+  </div>
+  <svg class="drone" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+    <g fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round">
+      <circle cx="100" cy="100" r="88" stroke-opacity=".25" stroke-dasharray="4 8"/>
+      <line x1="58" y1="58" x2="142" y2="142"/><line x1="142" y1="58" x2="58" y2="142"/>
+      <ellipse cx="52" cy="52" rx="26" ry="7"/><ellipse cx="148" cy="52" rx="26" ry="7"/>
+      <ellipse cx="52" cy="148" rx="26" ry="7"/><ellipse cx="148" cy="148" rx="26" ry="7"/>
+      <rect x="82" y="86" width="36" height="28" rx="8" fill="rgba(34,211,238,.15)"/>
+      <circle cx="100" cy="100" r="5" fill="#22d3ee"/>
+    </g>
+  </svg>
+</header>
+
+<main>
+  <!-- ② 目錄 -->
+  <nav class="toc" aria-label="本期目錄">
+    <a href="#note"><b>01</b><span>編輯室手記</span></a>
+    <a href="#principal"><b>02</b><span>校長的話</span></a>
+    <a href="#news"><b>03</b><span>近期AI發展</span></a>
+    <a href="#campus"><b>04</b><span>校園AI動態（3 則報導＋榮譽榜）</span></a>
+    <a href="#tool"><b>05</b><span>AI工具教學：Google Vids</span></a>
+    <a href="#works"><b>06</b><span>師生作品展</span></a>
+    <a href="#next"><b>07</b><span>下期預告</span></a>
+    <a href="#copyright"><b>08</b><span>版權資訊</span></a>
+  </nav>
+
+  <!-- ③ 編輯室手記 -->
+  <section class="block note reveal" id="note">
+    <div class="sec-head"><div class="sec-no">01</div><h2><small>EDITOR'S NOTE</small>編輯室手記</h2></div>
+    <span class="pubdate">📅 2026 年 12 月 ○ 日</span>
+    <p>這個月整理稿件時，編輯部有個很深的感受：AI 已經不只是「聊天工具」了。它開始看得懂影片、聽得懂聲音，還能動手幫我們操作電腦，甚至戴在手腕上陪我們走進校園。從「回答問題」到「一起把事情做完」，AI 正在變成能看、能聽、能動手的全能助手。</p>
+    <p>巧的是，我們的 AI 實驗班這學期也走出教室、飛上了天空：在無人機體驗營學法規、練模擬、親手組裝；同學們更用 AI 做出霧霾預警系統，在黑客松抱回銅獎。本期從校長的話、AI 新知、校園動態，到工具教學與師生作品，都圍繞著同一件事——AI 不只是聊天。希望這一期，能陪您找到下一個「動手試試看」的理由。</p>
+    <p class="sign">清中AI電子報 編輯部</p>
+  </section>
+
+  <!-- ④ 校長的話 -->
+  <section class="block reveal" id="principal">
+    <div class="sec-head"><div class="sec-no">02</div><h2><small>FROM THE PRINCIPAL</small>校長的話｜讓 AI 走進每一間教室</h2></div>
+    <span class="pubdate">📅 2026 年 12 月 ○ 日</span>
+    <p>親愛的清中老師、同學與家長們：</p>
+    <p>歲末將至，回首這一學期，清中在 AI 教育的路上，又踏出了紮實的一大步。</p>
+    <p>今年是 AI 實驗班成立的第二年。我們已經走過「起步」，正邁向「深耕」。這學期，我親自帶著 35 位實驗班同學走進嶺東科技大學的無人機體驗營，從法規認識、模擬器操作、木製無人機 DIY，到戶外飛行訓練場觀摩。看著孩子們專注組裝、仰頭追著無人機的眼神，我更加確信：AI 從來不只是螢幕裡的聊天對話，它能飛上天空，也能改變我們看世界的方式。這正是本期主題「從教室到天空」想傳達的精神。</p>
+    <p>同時，今年初成立的中區 AI 產學聯盟持續運作，12 月我們在靜宜大學召開第三次例會，與政府、企業、大學及夥伴高中交流合作成果。從多元選修、教師研習到參訪交流，清中學生不必等到上大學，就能提早看見 AI 在真實世界中的樣貌。</p>
+    <p>在學校迎接 80 週年校慶的此刻，我要特別感謝第 22 屆校友蔡啟庚博士與夫人，慷慨捐贈 56 套、價值 70 萬元的 FANUC ROBOGUIDE 機器人模擬軟體。這份禮物不只是一套工具，更是學長對學弟妹最深的期許——飲水思源，薪火相傳。</p>
+    <p>展望下學期，我們要讓 AI 教育走得更深、更廣。AI 不該只屬於實驗班，而要走進每一間教室、每一個學科。學校將全力支持老師們在課堂中嘗試 AI，讓每一位清中學生都有機會接觸、理解並善用這項改變時代的工具。</p>
+    <p>清中已經走在前面，但我們不會停下腳步。讓我們一起從教室出發，飛向更遠的天空！</p>
+    <p class="sign">校長 蕭建華 敬上</p>
+  </section>
+
+  <!-- ⑤ 近期AI發展 -->
+  <section class="block reveal" id="news">
+    <div class="sec-head"><div class="sec-no">03</div><h2><small>AI NEWS</small>近期AI發展｜本月 AI 大事一次看</h2></div>
+    <p class="lead">這個月，AI 世界最大的關鍵字是「走出對話框」。AI 開始能看影片、聽聲音、動手操作電腦，甚至戴在手腕上陪您走進校園。以下精選五則與老師最相關的新聞，帶您快速掌握趨勢。</p>
+
+    <article class="news">
+      <span class="date">📅 12 月 11 日</span>
+      <h3>新聞一｜看得懂上課錄影了！OpenAI 推出 GPT-6.3 Astra</h3>
+      <p>OpenAI 於 12 月 11 日發表新模型 GPT-6.3 Astra，最大亮點是能直接看懂影片、聽懂聲音。過去 AI 處理影片，多半要先轉成文字或擷取畫面；現在它可以一次理解畫面、語調與內容之間的關係。換句話說，AI 從「讀文字的助理」，正式升級為「能看能聽的觀察者」。</p>
+      <div class="us"><p><strong>🍎 跟我們的關係</strong><br>未來老師可以直接把一段上課錄影交給 AI，請它分析教學內容：哪個段落講解最清楚、學生提問集中在哪裡、師生互動比例如何、時間分配是否合理。這就像多了一位隨時待命的「觀課夥伴」，對公開觀課、備課反思或教師專業成長都很有幫助。（提醒：錄影涉及學生影像，上傳前請留意個資與校內規範。）</p></div>
+    </article>
+
+    <article class="news">
+      <span class="date">📅 12 月 ○ 日</span>
+      <h3>新聞二｜動口不動手！OpenAI 推出 Skydive</h3>
+      <p>OpenAI 本月推出 Skydive 功能，讓使用者可以用語音請 ChatGPT 直接操作 Mac 電腦。也就是說，AI 不再只是「告訴您怎麼做」，而是可以「幫您動手做」——開啟應用程式、點選選單、搬移檔案，一句話就能完成。這是 AI 從「顧問」走向「助手」的重要一步。</p>
+      <div class="us"><p><strong>🍎 跟我們的關係</strong><br>想像一下：上課前對電腦說「幫我打開第三單元的簡報，切到第 12 頁」，或下班前說「把桌面上這週的學習單整理到期末資料夾」。用語音請 AI 操作簡報、整理檔案，能替老師省下大量瑣碎的電腦操作時間，把心力留給學生。目前功能以 Mac 為主，學校多數 Windows 電腦還需等待後續發展。</p></div>
+    </article>
+
+    <article class="news">
+      <span class="date">📅 12 月 1 日</span>
+      <h3>新聞三｜AI 戴在手上！Claude 登上 Apple Watch</h3>
+      <p>Anthropic 於 12 月 1 日推出 Apple Watch 版 Claude，抬起手腕就能用語音與 AI 對話。不必拿出手機、不必打字，隨時隨地都能提問、記錄或查資料。AI 正從「坐在電腦前才用得到」，變成「走到哪、用到哪」的隨身夥伴。</p>
+      <div class="us"><p><strong>🍎 跟我們的關係</strong><br>老師的靈感常常出現在走廊、操場或巡堂途中。現在走在校園裡，就能對著手錶說：「記下來：下週段考後可以做一個無人機主題的跨科活動」，或臨時查一個名詞解釋。零碎時間也能好好利用，再也不怕好點子轉身就忘。</p></div>
+    </article>
+
+    <article class="news">
+      <span class="date">📅 11–12 月</span>
+      <h3>新聞四｜同步看、聽、講！Google Gemini 4 系列與 Gemini Live Duplex 1</h3>
+      <p>Google 在 11 到 12 月間陸續推出 Gemini 4 系列多款新模型，其中 Gemini Live Duplex 1 最受矚目：它可以「同時」看、聽、講，像真人一樣邊聽您說話邊回應，不必再一來一往地等待。此外，Google Vids 也限時開放更多 AI 影片額度，每人最多可生成 25 支 AI 影片（至 2027 年 1 月底）。</p>
+      <div class="us"><p><strong>🍎 跟我們的關係</strong><br>這是免費做教學短片的好機會！不論是課前預習影片、實驗步驟說明，還是班級宣導短片，都可以請 AI 幫忙產生腳本、分鏡與旁白。本期「<a href="#tool">AI 工具教學</a>」單元有 Google Vids 的完整操作步驟，建議老師趁限時期間動手試試看，額度用完就沒有了喔！</p></div>
+    </article>
+
+    <article class="news">
+      <span class="date">📅 12 月 ○ 日</span>
+      <h3>新聞五｜您不是一個人！臺灣 AI 教育大調查出爐</h3>
+      <p>最新的臺灣 AI 教育調查顯示，近四成教師「經常」使用 AI，另有五成「偶爾」使用，換句話說，約九成老師都已接觸過 AI。更值得注意的是，九成教師表示自己有 AI 學習需求。同時，親子天下推動「AI 素養月」，活動觸及全臺 22 縣市、近 19 萬名學子，AI 素養教育正在全國遍地開花。</p>
+      <div class="us"><p><strong>🍎 跟我們的關係</strong><br>如果您覺得「AI 變化太快，我跟不上」，請放心——全臺灣的老師都在學！學 AI 不需要一次到位，從一個小工具、一個小任務開始就好。清水高中也會持續透過電子報、教師研習與產學聯盟資源，陪大家一起前進。</p></div>
+    </article>
+
+    <div class="summary">
+      <h3>🔭 本月總觀察：AI 正在「長出眼睛、耳朵和雙手」</h3>
+      <p>綜觀本月五則新聞，可以清楚看到一個趨勢：<b>AI 已經不只是聊天機器人了。</b></p>
+      <ul>
+        <li><b>長出眼睛和耳朵：</b>GPT-6.3 Astra 與 Gemini Live Duplex 1 讓 AI 能直接看影片、聽聲音，甚至同步對話。</li>
+        <li><b>長出雙手：</b>Skydive 讓 AI 能動手操作電腦，從「給建議」變成「幫您做」。</li>
+        <li><b>走進生活：</b>Claude 登上 Apple Watch，AI 從桌上走到手腕上，隨時陪伴。</li>
+        <li><b>門檻降低：</b>Google Vids 限時加碼，人人都能做出 AI 影片。</li>
+        <li><b>全民學習：</b>九成教師想學 AI，學習 AI 已是全臺教師的共同課題。</li>
+      </ul>
+      <p>對老師而言，AI 的角色正從「查資料的工具」，轉變為「能協助觀課、備課、行政與教材製作的工作夥伴」。但無論工具多強大，真正決定教學品質的，仍是老師的專業判斷與對學生的理解。AI 負責省時間，老師負責給方向。</p>
+      <div class="action">💡 <b>本月小行動：</b>選一件這個月最花時間的工作（做簡報、整理檔案、做教學影片），試著交給 AI 幫忙一次，下期電子報歡迎與我們分享您的心得！</div>
+    </div>
+    <p class="source">本單元依編輯部提供之新聞素材編譯整理。</p>
+  </section>
+
+  <!-- ⑥ 校園AI動態 -->
+  <section class="block reveal" id="campus">
+    <div class="sec-head"><div class="sec-no">04</div><h2><small>CAMPUS AI</small>校園AI動態｜三則報導＋榮譽榜</h2></div>
+
+    <article class="story">
+      <div class="tag"><em>01</em>從教室到天空</div>
+      <div>
+        <h3>AI 實驗班飛上天——無人機體驗營紀實</h3>
+        <span class="pubdate">📅 活動日期：2026 年 10 月 1 日</span>
+        <p>螺旋槳嗡嗡作響，一架小小的無人機緩緩升空，三十五雙眼睛同時往上看。這不是電影場景，而是清水高中 AI 實驗班在嶺東科技大學參加無人機體驗營的真實一幕。</p>
+        <figure class="video">
+          <video controls preload="metadata" playsinline src="drone_course.mp4#t=0.5">您的瀏覽器不支援影片播放，請<a href="drone_course.mp4">直接下載影片</a>。</video>
+          <figcaption>🎬 影片｜清水高中無人機課程介紹（約 1 分 18 秒）</figcaption>
+        </figure>
+        <p>10 月 1 日這趟學習之旅，由蕭建華校長親自帶隊，翟家甫教務主任全程隨行，35 名實驗班學生一早就帶著滿滿的好奇心出發。活動的第一堂課不是飛行，而是「法規」。講師從空域限制、飛行高度到操作者責任一一說明，讓同學明白：無人機不是玩具，而是需要專業與責任感的科技工具。</p>
+        <p>接著進入模擬器操作。螢幕上的虛擬天空成了大家的練習場，同學們握著遙控器，從起飛、懸停到轉彎，一次次修正手感。有人一上手就穩穩繞圈，也有人讓無人機「撞山」好幾回，教室裡笑聲不斷，卻也越練越專注。</p>
+        <p>最受歡迎的是木製無人機 DIY。從組裝機架、安裝馬達到接上控制板，每個步驟都考驗耐心與細心。親手拼出一架能飛的機器，那份成就感是課本給不了的。最後，大家來到戶外飛行訓練場觀摩專業飛行示範，看著無人機在空中精準移動，不少同學已經開始想像，未來能用 AI 讓它自己規劃路線。</p>
+        <p>活動尾聲，嶺東科大校長勉勵同學：</p>
+        <p class="quote">「教育不應只停留在課堂，更要讓學生有實際接觸與探索的機會。」</p>
+        <p>這句話，正是這趟體驗營最好的註解。從教室到天空，清中 AI 實驗班的學習，正往更高的地方飛。</p>
+      </div>
+    </article>
+
+    <article class="story">
+      <div class="tag"><em>02</em>聯盟例會</div>
+      <div>
+        <h3>中區 AI 產學聯盟第三次例會 齊聚靜宜大學</h3>
+        <span class="pubdate">📅 活動日期：2026 年 12 月 4 日</span>
+        <div class="photos">
+          <figure><img src="alliance_1.jpg" alt="中區AI產學聯盟115年第三次例會與會夥伴合影" loading="lazy"><figcaption>與會夥伴開心合影</figcaption></figure>
+          <figure><img src="alliance_2.jpg" alt="中區AI產學聯盟例會會議進行情形" loading="lazy"><figcaption>例會現場，各校輪流分享合作成果</figcaption></figure>
+        </div>
+        <p>12 月 4 日上午 10 時，「中區 AI 產學聯盟」115 年第三次例會在靜宜大學主顧樓召開，由本校蕭建華校長與靜宜大學楊昭順校長共同主持。聯盟自今年初成立以來，定期召開例會、交流合作成果，這已是今年的第三次聚會。適逢靜宜大學創校 70 週年，與會夥伴也一同獻上祝賀。</p>
+        <p>這次例會陣容堅強：政府機關有臺中市政府教育局；企業端有合盈光電、心源工業、台浚源與青輔實業；大學端有靜宜、聯合、臺中教育、中山醫學、逢甲與東海大學；高中端則有弘文、中港、西苑、惠文、新社與清水高中。童綜合醫院也在這次加入，成為聯盟的生力軍。</p>
+        <p>會議中，各校輪流報告合作成果。清中分享了這學期的收穫：靜宜大學與東海大學教授協助開設多元選修課程；10 月 27 日，臺中市 25 位高中職教務主任在教育局帶領下參訪東海大學算力中心；本校舉辦的五場線上 AI 研習，單場最多吸引 424 人共學；學生也在第六屆文文盃 AI 半導體科普聯賽獲得銀獎、在南投山城數位黑客松獲得銅獎。其他夥伴學校同樣亮眼，從專題競賽、國際永續倡議獎，到 AI 實驗班赴發那科參訪，彼此觀摩、互相激勵。</p>
+        <p>會議後，大家走訪靜宜大學的特色教學場域，並聆聽靜宜大學的教學成果簡報。展望未來，清中將規劃前往東海大學參訪永續工作的推動、指導學生參加全國高中醫療科技創意競賽，並整合老師們的 AI 教學工具，打造「清中 AI 知識部落」。一群人一起走，AI 教育的路就能走得更遠。</p>
+      </div>
+    </article>
+    <article class="story">
+      <div class="tag"><em>03</em>跨校公開授課</div>
+      <div>
+        <h3>錄影交給 AI 整理——跨校公開授課的新做法</h3>
+        <span class="pubdate">📅 活動日期：2026 年 12 月 17 日</span>
+        <div class="photos">
+          <figure><img src="openclass_1.jpg" alt="翟家甫主任在電腦教室指著投影幕講解" loading="lazy"><figcaption>課堂錄影畫面：翟主任示範操作</figcaption></figure>
+          <figure><img src="openclass_2.jpg" alt="翟家甫主任手持麥克風在教室走動講解" loading="lazy"><figcaption>AI 從近兩小時錄影中挑出重點片段</figcaption></figure>
+        </div>
+        <p>公開授課後，老師最頭痛的往往不是上課，而是之後的文書：回看錄影、寫觀課紀錄、整理教學規畫。12 月 17 日，本校翟家甫主任在國立苑裡高中進行跨校公開授課，這次試著把這些工作交給 AI 協助。</p>
+        <p>這堂為苑裡高中高二多元選修「科技應用專題」學生開設的課，單元是「Codex 與 Muse 的來電」，翟主任先建立 AI 使用安全觀念，再帶學生讓兩個 AI 交朋友、分工合作。課堂全程以攝影機錄下，共七段、近兩小時的檔案。</p>
+        <p>接下來就是 AI 上場的時候：AI 先把七段錄影合併成完整版，再把聲音轉成逐字稿，並從畫面中擷取關鍵影格，掌握每個時段老師在做什麼、學生在做什麼。根據這些內容，AI 依時間軸整理出完整的教學規畫表，包含學習目標、教學流程與評量方式，也協助填寫觀課紀錄表與議課紀錄的初稿。從錄影到文件，當天晚上就整理完成。幾天後，AI 還把錄影剪成一支 8 分鐘精華版，並加上「安全、互動、協作、實作、總結」等章節，方便分享給沒能到場的老師。</p>
+        <p>AI 負責把時間花在整理上，老師就能把心力留給真正重要的事：課後與苑裡高中吳政璟老師的議課交流，以及教學省思。這也呼應了本期新聞所說的——AI 已經看得懂上課錄影了。</p>
+      </div>
+    </article>
+    <div class="honor" id="honor">
+      <div class="honor-title">🏆 校園榮譽榜 <span>賀</span></div>
+      <div class="honor-grid">
+        <article class="honor-card">
+          <a class="pic" href="award_hackathon.jpg" target="_blank" rel="noopener"><img src="award_hackathon.jpg" alt="賀 清水高中師生參加第四屆南投山城數位黑客松競賽，榮獲高中職組銅獎" loading="lazy"></a>
+          <div class="txt">
+            <span class="pubdate">📅 2026 年 11 月 21 日公告</span>
+            <h3>用 AI 預警霧霾！南投山城數位黑客松 高中職組銅獎</h3>
+            <p>清中師生參加「第四屆南投山城數位黑客松競賽」，以作品<b>〈南投山城霧霾預警：AI 空品決策支援系統〉</b>勇奪高中職組銅獎。把 AI 用在空氣品質與霧霾預警上，讓科技走出教室，回應真實的在地問題。</p>
+            <p><b>參賽學生：</b>301 陳宥安、305 詹秉睿、313 鄭博原、206 陳荏晞、蔡宜珊<br><b>指導老師：</b>翟家甫、劉勇辰老師</p>
+            <p class="hint">點圖片可看完整賀報．作品介紹請見<a href="#works">師生作品展</a></p>
+          </div>
+        </article>
+        <article class="honor-card">
+          <a class="pic" href="award_ai901.jpg" target="_blank" rel="noopener"><img src="award_ai901.jpg" alt="賀 高一AI實驗班 AI901 認證成績亮眼" loading="lazy"></a>
+          <div class="txt">
+            <span class="pubdate">📅 2026 年 12 月 18 日公告</span>
+            <h3>高一 AI 實驗班 AI901 認證成績亮眼，2 位滿分！</h3>
+            <p>高一 AI 實驗班在 AI901 認證中交出漂亮成績單：有 2 位同學拿下 1000 分滿分，整體通過率高達 95.8%。這是實驗班同學們打下扎實 AI 基礎的最好證明。</p>
+            <div class="stats">
+              <div><b>2 位</b>1000 分滿分</div>
+              <div><b>9 位</b>900 分以上（含滿分）</div>
+              <div><b>21 位</b>800 分以上（87.5%）</div>
+              <div><b>95.8%</b>通過率</div>
+            </div>
+            <p class="hint">點圖片可看完整賀報</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <p class="source">本單元由校園記者撰寫，素材依學校提供資料整理。</p>
+  </section>
+
+  <!-- ⑦ AI工具教學 -->
+  <section class="block reveal" id="tool">
+    <div class="sec-head"><div class="sec-no">05</div><h2><small>AI TOOL TUTORIAL</small>AI工具教學：Google Vids<br>10 分鐘做出一支教學短片</h2></div>
+    <span class="pubdate">📅 2026 年 12 月 ○ 日</span>
+    <div class="meta"><span>難度 ★☆☆</span><span>會用 Google 簡報就會用</span><span>適合想做課前預習、複習影片的老師</span></div>
+
+    <h3>為什麼現在要試？</h3>
+    <p>做教學影片最花時間的不是錄影，而是想腳本、找素材、剪接。Google Vids 是 Google 推出的 AI 影片工具，只要說出想做什麼，它就會幫您產生腳本、分鏡、畫面和旁白。更好的消息是：Google 目前<b>限時開放最多 25 支 AI 影片生成，期限到 2027 年 1 月底</b>。寒假前正好用來準備下學期的教材，錯過有點可惜。</p>
+
+    <h3>四個步驟上手</h3>
+    <div class="steps">
+      <div class="step"><h4>開啟 Google Vids</h4><p>用學校的 Google Workspace 帳號登入，從 Google 雲端硬碟的「新增」選單，或直接到 vids.google.com 開啟。若找不到入口，可能是學校帳號尚未開放此功能，可詢問資訊組。</p></div>
+      <div class="step"><h4>輸入主題，讓 AI 產生腳本與分鏡</h4><p>點選「讓 Gemini 協助」，用一兩句話描述影片：主題、對象、長度、語氣。也可以附上雲端硬碟裡的講義或簡報當參考資料，AI 會依內容規劃分鏡，每一幕都附上畫面建議與講稿。</p></div>
+      <div class="step"><h4>選風格、改內容、加旁白</h4><p>挑一個喜歡的視覺風格（色系、字型、版面），接著逐幕檢查：文字太長就刪、例子不貼近學生就改。旁白可以選 AI 配音，也可以用自己的聲音錄製；想讓畫面更生動，可以加入素材庫的圖片、影片片段或 AI 生成的畫面。</p></div>
+      <div class="step"><h4>匯出分享</h4><p>完成後點右上角「分享」，可以像 Google 文件一樣直接把連結分享給學生，或下載成 MP4 上傳到 Google Classroom、學校網站。</p></div>
+    </div>
+
+    <h3>實戰範例：2 分鐘「段考準備技巧」</h3>
+    <p>假設下週就要段考，想給高一學生一支提醒影片。在步驟 2 輸入：</p>
+    <div class="prompt">「幫我製作一支 2 分鐘的教學影片，對象是高中一年級學生，主題是段考準備技巧。內容包含：倒數兩週的讀書計畫、如何整理錯題本、考前一晚的作息建議。語氣親切輕鬆，像學長姐分享經驗，最後鼓勵大家。」</div>
+    <p>AI 大約一分鐘後會產生類似這樣的分鏡：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>幕次</th><th>時間</th><th>內容</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>0:00–0:15</td><td>開場：「段考倒數，你準備好了嗎？」</td></tr>
+          <tr><td>2</td><td>0:15–0:45</td><td>倒數兩週：把範圍切成小塊，每天排進進度表</td></tr>
+          <tr><td>3</td><td>0:45–1:15</td><td>錯題本：只抄錯的、寫下錯因、考前重點看</td></tr>
+          <tr><td>4</td><td>1:15–1:40</td><td>考前一晚：不熬夜、備好文具與准考證</td></tr>
+          <tr><td>5</td><td>1:40–2:00</td><td>結尾：「穩穩準備，你一定可以！」</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>接下來，老師只要做三件事：把例子換成本校的考試科目與日期、在第 3 幕放一張自己學生的錯題本照片（記得遮住姓名）、用自己的聲音重錄開場那句話。學生聽到熟悉的老師聲音，專注度會明顯不同。從輸入到完成，熟練後大約 10–15 分鐘。</p>
+
+    <h3>注意事項</h3>
+    <ol class="tips">
+      <li><b>珍惜限時額度：</b>25 支是指 AI 生成影片的次數，限時到 2027 年 1 月底，之後回到一般額度。建議先把提示詞寫完整再生成，不要反覆亂試。</li>
+      <li><b>AI 內容一定要校對：</b>AI 可能出現錯字、簡體用語或不正確的資訊，數理公式與專有名詞尤其要逐字檢查。</li>
+      <li><b>注意學生隱私與肖像權：</b>影片若會公開，避免出現學生正臉、姓名與成績；上傳的參考資料也不要含個資。</li>
+      <li><b>中文語音仍有進步空間：</b>AI 配音的語調和破音字偶爾不自然，重要段落建議自己錄。</li>
+      <li><b>功能依帳號而異：</b>Google Workspace 不同方案開放的功能不同，部分進階 AI 功能可能需要特定授權，畫面也可能隨 Google 更新而調整。</li>
+    </ol>
+    <div class="oneline">✏️ <b>小編一句話：</b>Google Vids 不是要取代老師，而是幫您把「想做但沒時間做」的影片做出來。寒假前挑一個學生最常問的問題，做成您的第一支 AI 教學短片吧！</div>
+    <p class="source">資料來源：Google 官方部落格〈Generate more AI videos in Google Vids through January 31〉；功能細節以 Google 最新公告為準。</p>
+  </section>
+
+  <!-- ⑧ 師生作品展 -->
+  <section class="block reveal" id="works">
+    <div class="sec-head"><div class="sec-no">06</div><h2><small>SHOWCASE</small>師生作品展</h2></div>
+    <p class="lead">這一期的兩件作品，一件在黑客松賽場上為家鄉的空氣把關，一件在教務處的幕後，幫忙迎接百位日本師生。兩件都說明了同一件事：AI 最有價值的時候，是它幫我們把想法真的做出來。</p>
+    <div class="works">
+      <article class="work">
+        <div class="cover"><small>學生作品｜🥉 高中職組銅獎</small><h3>出門前，先問空氣</h3><p>南投山城霧霾預警・AI 空品決策支援系統</p></div>
+        <div class="body">
+          <span class="pubdate">📅 2026 年 11 月 21 日公告</span>
+          <dl><dt>隊名</dt><dd>滾水煮青蛙・清水祖師爺</dd><dt>競賽</dt><dd>南投縣 2026 年山城數位黑客松暨第四屆麥克松科技競賽</dd><dt>團隊</dt><dd>詹秉睿（整體協調、網站與預測模型）、陳宥安、陳荏晞（感測器與實機測試）、鄭博原、蔡宜珊（資料紀錄與報告）</dd><dt>指導老師</dt><dd>翟家甫、劉勇辰老師</dd><dt>使用工具</dt><dd>環境部與氣象署開放資料、自製感測節點（ESP32＋LoRa 無線傳輸）、預測模型、AI 文字建議</dd></dl>
+          <p>到南投旅遊，大家最想知道的是：「現在去，空氣好嗎？幾點去比較好？」但常見的天氣 App 多半是全球模型推估，團隊實際比對發現，同一時間的埔里，App 顯示「中等」，官方測站卻是「良好」；而清境、合歡山等山區，連一座官方測站都沒有。</p>
+          <p>於是同學們打造了這套系統：以官方開放資料為基準，用 3 年逐時資料訓練預測模型，推估未來 1～3 小時的空氣變化，誤差比「直接沿用現值」降低約 12.6%；再請 AI 把數字寫成一句話建議，例如「日月潭現在空氣普通，晚點可能有雷雨，建議趁現在出發」，而且 AI 寫出的每個數字都會自動比對原始資料。團隊也自己組裝感測節點，每分鐘回傳一筆資料，下一步要把節點架到山上，補上官方測站的空白。</p>
+          <p class="curator"><b>策展人觀點｜</b>從感測器、無線傳輸、預測模型到 AI 建議，五位高中生做出一套完整、能驗證的系統。更難得的是，他們讓 AI 說人話之前，先確認 AI 說的是真話。</p>
+        </div>
+      </article>
+      <article class="work">
+        <div class="cover"><small>教師分享</small><h3>百人來訪的幕後助手</h3><p>教務處用 AI 協助日本星野高校來訪的準備</p></div>
+        <figure class="work-shot"><img src="host_intro.jpg" alt="AI 製作的主持人登場影片畫面：聖誕老公公與雪人在舞台上歡迎星野高校師生" loading="lazy"><figcaption>🎬 AI 製作的主持人登場影片：聖誕老公公和雪人用中日雙語揭曉今天的主持人</figcaption></figure>
+        <div class="body">
+          <span class="pubdate">📅 活動日期：2026 年 12 月 11 日</span>
+          <dl><dt>分享者</dt><dd>Kevin 老師（教務處）</dd><dt>使用工具</dt><dd>AI 助理、Excel、PowerPoint</dd></dl>
+          <p>12 月 11 日，日本埼玉縣星野高等學校 6 位老師、109 位學生來訪，由本校 17 個班級分組接待。接待百餘位外國師生，準備工作千頭萬緒，Kevin 老師這次請 AI 當幕後助手。</p>
+          <p>語言是第一關：接待流程、各班活動內容一覽都做成中日對照版，迎賓簡報同步中日雙語，學校簡介影片也加上日文字幕；日方提供的食物過敏清單，則由 AI 翻成繁體中文，讓午餐準備不出錯。再來是繁瑣的分組：109 位日本同學依名單分成 17 組，AI 協助把總表拆成各班專屬的交流名單，一次產出 Excel 與 PDF，連同合併版一起發給導師。司儀文稿、新聞稿初稿，也都有 AI 幫忙起草；迎賓典禮上，介紹主持人登場的 60 秒中日雙語影片也是 AI 協助製作，由聖誕老公公和雪人揭曉主持人，一開場就炒熱氣氛。</p>
+          <p class="curator"><b>策展人觀點｜</b>國際交流最珍貴的是人與人的相遇。AI 把翻譯、拆表這些瑣事接手過去，師生就能把心思放在笑容與友誼上。</p>
+        </div>
+      </article>
+    </div>
+    <div class="call">📮 <b>徵件中：</b>您也用 AI 做出了什麼嗎？不論是學生專題、教學設計或行政小工具，都歡迎投稿，下一期的作品展就等您！</div>
+  </section>
+
+  <!-- ⑨ 下期預告 -->
+  <section class="block next reveal" id="next">
+    <div class="sec-head"><div class="sec-no">07</div><h2><small>COMING NEXT</small>下期預告｜第 3 期</h2></div>
+    <span class="pubdate">🗓️ 預計出刊：2027 年 ○ 月 ○ 日</span>
+    <p>從教室飛上天空之後，下一站去哪裡？第 3 期我們將持續追蹤本期的幾條故事線，敬請期待：</p>
+    <div class="next-grid">
+      <div><b>🥉 專訪黑客松銅獎團隊</b><p>霧霾預警系統是怎麼做出來的？聽五位同學分享從發想到得獎的幕後故事。</p></div>
+      <div><b>🤖 ROBOGUIDE 上課去</b><p>校友捐贈的機器人模擬軟體進入課堂，學生的第一支虛擬機械手臂程式。</p></div>
+      <div><b>🤝 產學聯盟新進度</b><p>中區 AI 產學聯盟的例會、課程與參訪活動最新消息。</p></div>
+      <div><b>💡 讀者小行動分享</b><p>本期「交給 AI 幫忙一次」的心得募集中，精選分享將刊登在下一期。</p></div>
+    </div>
+  </section>
+</main>
+
+<!-- ⑩ 版權資訊 -->
+<footer id="copyright">
+  <strong>清中AI電子報</strong>　第 2 期｜2026 年 12 月<br>
+  清水高中 教務處 發行<br>
+  © 2026 清水高中 版權所有．歡迎教育用途分享，轉載請註明出處<br>
+  投稿與建議請洽教務處
+</footer>
+
+<button class="totop" id="totop" aria-label="回到頂部">↑</button>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var totop=document.getElementById('totop');
+  totop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  var links=[].slice.call(document.querySelectorAll('.quick a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){
+    totop.classList.toggle('show',window.scrollY>600);
+    var cur=-1;
+    secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<120)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur)});
+    if(cur>=0&&links[cur].scrollIntoView&&window.innerWidth<820){
+      var q=links[cur].parentNode, l=links[cur];
+      q.scrollLeft=l.offsetLeft-q.clientWidth/2+l.clientWidth/2;
+    }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  }else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+</body>
+</html>
