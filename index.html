@@ -26,6 +26,17 @@ a.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(30,95,216,.2
 .card p{color:var(--muted);font-size:15px}
 .new{display:inline-block;font-size:12px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--cyan));padding:1px 10px;border-radius:999px;margin-left:6px;vertical-align:middle}
 .soon{opacity:.6}
+.call{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 28px 24px;box-shadow:0 8px 28px rgba(15,45,92,.10);position:relative;overflow:hidden}
+.call::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--blue),var(--cyan))}
+.call h2{font-size:24px;color:var(--navy);margin-bottom:6px}
+.call .lead{color:var(--muted);margin-bottom:14px}
+.call h3{font-size:16px;color:var(--blue);margin:14px 0 6px}
+.call ul{padding-left:1.3em}
+.call li{margin-bottom:4px}
+.mail{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 20px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 6px 16px rgba(30,95,216,.3);word-break:break-all}
+.mail:hover{filter:brightness(1.08)}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px}
 </style>
 </head>
@@ -48,6 +59,24 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:30px 20px}
       <p>AI 不只是聊天——從教室到天空</p>
     </a>
   </div>
+  <section class="call" id="submit">
+    <h2>✍️ 邀稿專區</h2>
+    <p class="lead">清中AI電子報歡迎老師、同學和家長投稿！分享您和 AI 一起學習、教學或工作的故事，讓更多人看見清中的 AI 現場。</p>
+    <h3>歡迎投稿的主題</h3>
+    <ul>
+      <li>AI 融入教學的心得與課堂實例</li>
+      <li>學生運用 AI 完成的專題、作品或競賽成果</li>
+      <li>用 AI 解決行政或生活問題的小妙招</li>
+      <li>好用的 AI 工具推薦與使用教學</li>
+    </ul>
+    <h3>投稿方式</h3>
+    <ul>
+      <li>將稿件（文字、照片或作品連結）寄到下方信箱</li>
+      <li>來信請附上<strong>真實姓名、電子郵件信箱、手機號碼</strong></li>
+    </ul>
+    <a class="mail" href="mailto:cshs211@ms.cshs.tc.edu.tw?subject=%E6%B8%85%E4%B8%ADAI%E9%9B%BB%E5%AD%90%E5%A0%B1%E6%8A%95%E7%A8%BF">📮 cshs211@ms.cshs.tc.edu.tw</a>
+    <p class="note">您留下的聯絡資料僅供編輯部聯繫使用，不會公開。稿件經編輯部審閱後刊登，編輯部保有文字修訂的權利。</p>
+  </section>
 </main>
 <footer>© 2026 清水高中 教務處｜歡迎教育用途分享，轉載請註明出處</footer>
 </body>
